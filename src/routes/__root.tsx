@@ -28,7 +28,8 @@ function RootLayout() {
     <div className="min-h-screen flex flex-col">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="text-2xl font-bold">
+          <Link to="/" className="flex items-center gap-2 text-2xl font-bold">
+            <img src="/favicon.svg" alt="" className="h-8 w-8" />
             {t.common.appName}
           </Link>
           <div className="flex items-center gap-4">
