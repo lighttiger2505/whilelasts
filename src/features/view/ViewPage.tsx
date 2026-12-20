@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { encodeConfig } from "@/lib/url-codec";
-import { getRandomElement } from "@/lib/utils";
+import { cn, getRandomElement } from "@/lib/utils";
 import {
   calculateLifespan,
   calculateNextBirthdayTarget,
@@ -10,6 +10,7 @@ import {
   getCurrentTimeInTimeZone,
 } from "@/lib/time-calculator";
 import { useI18n } from "@/i18n";
+import { buttonVariants } from "@/components/ui/button";
 import { TimeCard } from "./TimeCard";
 import { ShareLinkButton } from "./ShareLinkButton";
 import type { ConfigV1 } from "@/types/config";
@@ -20,12 +21,10 @@ export interface ViewPageProps {
 }
 
 export function ViewPage({ config, searchParam }: ViewPageProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [currentTime, setCurrentTime] = useState(() => getCurrentTimeInTimeZone(config.t));
 
   const phrase = useMemo(() => getRandomElement(t.view.phrases), [t.view.phrases]);
-
-  const fontFamily = locale === "ja" ? "Noto Sans JP, sans-serif" : "Inter, sans-serif";
 
   useEffect(() => {
     if (!searchParam) {
@@ -51,23 +50,21 @@ export function ViewPage({ config, searchParam }: ViewPageProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold" style={{ fontFamily }}>
-          {phrase}
-        </h1>
-      </div>
+    <div className="max-w-5xl mx-auto space-y-12">
+      <h1 className="font-serif text-3xl leading-snug md:text-5xl">{phrase}</h1>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <TimeCard
-          title={t.view.lifespan.title}
-          startDate={targets.lifespan.startDate}
-          targetDate={targets.lifespan.targetDate}
-          currentTime={currentTime}
-          remaining={targets.lifespan.remaining}
-          progressMetrics={targets.lifespan.progressMetrics}
-          titleUnits={["years", "months"]}
-        />
+      <TimeCard
+        featured
+        title={t.view.lifespan.title}
+        startDate={targets.lifespan.startDate}
+        targetDate={targets.lifespan.targetDate}
+        currentTime={currentTime}
+        remaining={targets.lifespan.remaining}
+        progressMetrics={targets.lifespan.progressMetrics}
+        titleUnits={["years", "months"]}
+      />
+
+      <div className="grid gap-10 md:grid-cols-3">
         <TimeCard
           title={t.view.nextBirthday.title}
           startDate={targets.nextBirthday.startDate}
@@ -97,11 +94,14 @@ export function ViewPage({ config, searchParam }: ViewPageProps) {
         />
       </div>
 
-      <div className="flex justify-center gap-4">
+      <div className="flex flex-wrap gap-3">
         <Link
           to="/settings"
           search={{ s: encodeConfig(config) }}
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-11 rounded-full border-foreground bg-transparent px-5",
+          )}
         >
           {t.view.settingsButton}
         </Link>

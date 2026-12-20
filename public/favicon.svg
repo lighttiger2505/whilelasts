@@ -1,8 +1,8 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="14" fill="#171717"/>
-  <path d="M18 12 H46 M18 52 H46" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-  <path d="M22 14 C22 26 30 28 30 32 C30 36 22 38 22 50 H42 C42 38 34 36 34 32 C34 28 42 26 42 14 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M26.5 21 H37.5 C37 24.5 33.5 26.5 32 29 C30.5 26.5 27 24.5 26.5 21 Z" fill="#FFFFFF"/>
-  <path d="M32 29 V42" stroke="#FFFFFF" stroke-width="1.5"/>
-  <path d="M24.5 48.5 C26 44 29 41.5 32 41.5 C35 41.5 38 44 39.5 48.5 Z" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="14" fill="#1F1D1A"/>
+  <path d="M18 12 H46 M18 52 H46" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 14 C22 26 30 28 30 32 C30 36 22 38 22 50 H42 C42 38 34 36 34 32 C34 28 42 26 42 14 Z" stroke="#F4F1EA" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M26.5 21 H37.5 C37 24.5 33.5 26.5 32 29 C30.5 26.5 27 24.5 26.5 21 Z" fill="#C9895F"/>
+  <path d="M32 29 V42" stroke="#F4F1EA" stroke-width="1.5"/>
+  <path d="M24.5 48.5 C26 44 29 41.5 32 41.5 C35 41.5 38 44 39.5 48.5 Z" fill="#C9895F"/>
 </svg>

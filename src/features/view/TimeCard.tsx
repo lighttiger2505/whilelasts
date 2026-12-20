@@ -2,6 +2,7 @@ import { intervalToDuration } from "date-fns";
 import { useI18n } from "@/i18n";
 import { Progress } from "@/components/ui/progress";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { cn } from "@/lib/utils";
 import { calculateProgress, type TimeRemaining, type ProgressMetrics } from "@/lib/time-calculator";
 
 export interface TimeCardProps {
@@ -12,6 +13,7 @@ export interface TimeCardProps {
   remaining: TimeRemaining;
   progressMetrics: ProgressMetrics;
   titleUnits?: Array<keyof TimeRemaining>;
+  featured?: boolean;
 }
 
 export function TimeCard({
@@ -22,6 +24,7 @@ export function TimeCard({
   remaining,
   progressMetrics,
   titleUnits,
+  featured = false,
 }: TimeCardProps) {
   const { t } = useI18n();
 
@@ -69,36 +72,44 @@ export function TimeCard({
   };
 
   return (
-    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6">
-      <h2 className="text-xl font-semibold mb-3">
-        {title}
-        {titleUnits && titleUnits.length > 0 && (
-          <>
-            {" "}
-            <span className="text-primary font-bold">
-              {titleUnits
-                .map((unitKey, index) => {
-                  const unit = gridUnits.find((u) => u.key === unitKey);
-                  if (!unit) return null;
-                  const value = getHierarchicalValue(unitKey);
-                  const label = unit.getLabel(t.view.units);
-                  return (
-                    <span key={unitKey}>
-                      {value.toLocaleString()}
-                      {label}
-                      {index < titleUnits.length - 1 && ""}
-                    </span>
-                  );
-                })
-                .filter(Boolean)}
-            </span>
-          </>
-        )}
-      </h2>
+    <section className={cn("space-y-3", featured && "space-y-4 border-b pb-10")}>
+      <h2 className={cn("font-serif font-bold", featured ? "text-lg" : "text-base")}>{title}</h2>
+      {titleUnits && titleUnits.length > 0 && (
+        <p
+          className={cn(
+            "font-serif font-light leading-none tracking-tight",
+            featured ? "text-6xl md:text-8xl" : "text-4xl md:text-5xl",
+          )}
+        >
+          {titleUnits
+            .map((unitKey, index) => {
+              const unit = gridUnits.find((u) => u.key === unitKey);
+              if (!unit) return null;
+              const value = getHierarchicalValue(unitKey);
+              const label = unit.getLabel(t.view.units);
+              return (
+                <span key={unitKey} className="mr-4 last:mr-0">
+                  {value.toLocaleString()}
+                  <span className={cn("ml-1", featured ? "text-2xl md:text-3xl" : "text-lg")}>
+                    {label}
+                  </span>
+                  {index < titleUnits.length - 1 && ""}
+                </span>
+              );
+            })
+            .filter(Boolean)}
+        </p>
+      )}
 
       <Field>
-        <Progress value={progress} className="h-3" />
-        <FieldLabel className="w-full text-xs text-muted-foreground font-normal">
+        <Progress
+          value={progress}
+          className={cn(
+            "h-0.5 rounded-none bg-border",
+            featured ? "[&>*]:bg-brand" : "[&>*]:bg-foreground",
+          )}
+        />
+        <FieldLabel className="w-full text-xs text-muted-foreground font-normal tabular-nums">
           <span>
             {t.view.progressFormat
               .replace("{elapsed}", Math.max(0, progressMetrics.elapsed).toLocaleString())
@@ -108,6 +119,6 @@ export function TimeCard({
           <span className="ml-auto">{progress.toFixed(1)}%</span>
         </FieldLabel>
       </Field>
-    </div>
+    </section>
   );
 }
