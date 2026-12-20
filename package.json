@@ -20,6 +20,7 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "check": "tsr generate && pnpm fmt:check && pnpm lint && pnpm type-check"
   },
   "dependencies": {
@@ -47,6 +48,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10.7.1",
     "lefthook": "^2.3.3",
     "oxfmt": "latest",

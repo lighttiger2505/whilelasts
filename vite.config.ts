@@ -15,5 +15,10 @@ export default defineConfig({
     env: {
       TZ: "Asia/Tokyo",
     },
+    coverage: {
+      provider: "v8",
+      include: ["src/lib/**/*.ts", "src/i18n/ja.ts", "src/i18n/en.ts"],
+      exclude: ["**/*.test.ts"],
+    },
   },
 });
