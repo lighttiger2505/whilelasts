@@ -23,7 +23,7 @@ export interface SettingsPageProps {
 }
 
 export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
-  const { t } = useI18n();
+  const { t, locale, setLocale } = useI18n();
 
   const getInitialValues = () => {
     // 優先順位1: URLパラメータ
@@ -165,6 +165,22 @@ export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
                 </SelectContent>
               </Select>
               {errors.timeZone && <p className="text-xs text-destructive">{errors.timeZone}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="language">{t.settings.languageLabel}</Label>
+              <Select value={locale} onValueChange={(value) => setLocale(value as typeof locale)}>
+                <SelectTrigger
+                  id="language"
+                  className="h-12 rounded-none border-0 border-b px-0.5 shadow-none text-base"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ja">日本語</SelectItem>
+                  <SelectItem value="en">English</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <Button type="submit" className="h-12 w-full rounded-full text-[15px]">
