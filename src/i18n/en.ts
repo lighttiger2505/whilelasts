@@ -11,6 +11,7 @@ export const en: Translation = {
     ageLabel: "Age at Death",
     birthdayLabel: "Birthday",
     timeZoneLabel: "Time Zone",
+    languageLabel: "Language",
     saveButton: "Save and View",
     errors: {
       age: "Age must be an integer between 1 and 150",
@@ -32,7 +33,6 @@ export const en: Translation = {
       "Use today gently.",
       "It hasn't ended.",
     ],
-    timeZone: "Time Zone",
     progressFormat: "{elapsed} / {total}",
     lifespan: {
       title: "Until Lifespan",

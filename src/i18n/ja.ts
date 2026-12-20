@@ -9,6 +9,7 @@ export interface Translation {
     ageLabel: string;
     birthdayLabel: string;
     timeZoneLabel: string;
+    languageLabel: string;
     saveButton: string;
     errors: {
       age: string;
@@ -19,7 +20,6 @@ export interface Translation {
   view: {
     title: string;
     phrases: string[];
-    timeZone: string;
     progressFormat: string;
     lifespan: {
       title: string;
@@ -63,6 +63,7 @@ export const ja: Translation = {
     ageLabel: "死ぬ年齢",
     birthdayLabel: "誕生日",
     timeZoneLabel: "タイムゾーン",
+    languageLabel: "言語",
     saveButton: "保存して表示",
     errors: {
       age: "年齢は1-150の整数で入力してください",
@@ -84,7 +85,6 @@ export const ja: Translation = {
       "今日を丁寧に生きよう",
       "まだ終わっていない",
     ],
-    timeZone: "タイムゾーン",
     progressFormat: "{elapsed} / {total}",
     lifespan: {
       title: "寿命まで",
