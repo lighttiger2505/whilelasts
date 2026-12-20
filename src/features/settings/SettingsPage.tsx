@@ -113,13 +113,13 @@ export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
 
   return (
     <div className="max-w-md mx-auto">
-      <Card>
-        <CardHeader>
-          <CardTitle>{t.settings.title}</CardTitle>
-          <CardDescription>{t.settings.description}</CardDescription>
+      <Card className="rounded-none border-0 bg-transparent shadow-none">
+        <CardHeader className="px-0 space-y-3">
+          <CardTitle className="font-serif text-4xl font-medium">{t.settings.title}</CardTitle>
+          <CardDescription className="leading-relaxed">{t.settings.description}</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <CardContent className="px-0">
+          <form onSubmit={handleSubmit} className="space-y-7">
             <div className="space-y-2">
               <Label htmlFor="age">{t.settings.ageLabel}</Label>
               <Input
@@ -130,8 +130,9 @@ export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
                 placeholder="80"
                 min="1"
                 max="150"
+                className="h-12 rounded-none border-0 border-b px-0.5 shadow-none font-serif text-2xl md:text-2xl"
               />
-              {errors.age && <p className="text-sm text-destructive">{errors.age}</p>}
+              {errors.age && <p className="text-xs text-destructive">{errors.age}</p>}
             </div>
 
             <div className="space-y-2">
@@ -141,14 +142,18 @@ export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
                 type="date"
                 value={birthday}
                 onChange={(e) => setBirthday(e.target.value)}
+                className="h-12 rounded-none border-0 border-b px-0.5 shadow-none font-serif text-2xl md:text-2xl"
               />
-              {errors.birthday && <p className="text-sm text-destructive">{errors.birthday}</p>}
+              {errors.birthday && <p className="text-xs text-destructive">{errors.birthday}</p>}
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="timeZone">{t.settings.timeZoneLabel}</Label>
               <Select value={timeZone} onValueChange={setTimeZone}>
-                <SelectTrigger id="timeZone">
+                <SelectTrigger
+                  id="timeZone"
+                  className="h-12 rounded-none border-0 border-b px-0.5 shadow-none text-base"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -159,10 +164,10 @@ export function SettingsPage({ searchParam, onSave }: SettingsPageProps) {
                   ))}
                 </SelectContent>
               </Select>
-              {errors.timeZone && <p className="text-sm text-destructive">{errors.timeZone}</p>}
+              {errors.timeZone && <p className="text-xs text-destructive">{errors.timeZone}</p>}
             </div>
 
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="h-12 w-full rounded-full text-[15px]">
               {t.settings.saveButton}
             </Button>
           </form>
