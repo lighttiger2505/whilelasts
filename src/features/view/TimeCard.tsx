@@ -105,8 +105,8 @@ export function TimeCard({
         <Progress
           value={progress}
           className={cn(
-            "h-0.5 rounded-none bg-border",
-            featured ? "[&>*]:bg-brand" : "[&>*]:bg-foreground",
+            "rounded-none bg-border",
+            featured ? "h-2 [&>*]:bg-brand" : "h-1.5 [&>*]:bg-foreground",
           )}
         />
         <FieldLabel className="w-full text-xs text-muted-foreground font-normal tabular-nums">
